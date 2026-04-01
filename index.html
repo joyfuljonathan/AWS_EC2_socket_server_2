@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>WebSocket Test</title>
+</head>
+<body>
+  <h2>WebSocket Echo</h2>
+  <input id="msg" placeholder="Type message">
+  <button onclick="send()">Send</button>
+  <pre id="log"></pre>
+
+<script>
+const ws = new WebSocket("ws://localhost:4000");
+
+ws.onopen = () => {
+  log("Connected");
+};
+
+ws.onmessage = (event) => {
+  log(event.data);
+};
+
+ws.onclose = () => {
+  log("Disconnected");
+};
+
+function send() {
+  const input = document.getElementById("msg");
+  ws.send(input.value);
+  input.value = "";
+}
+
+function log(msg) {
+  document.getElementById("log").textContent += msg + "\n";
+}
+</script>
+</body>
+</html>
